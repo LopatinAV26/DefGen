@@ -1,7 +1,7 @@
 #pragma once
 #include <wx/log.h>
 #include <wx/string.h>
-#include "SQLite3/sqlite3.h"
+#include <sqlite3.h>
 
 class database {
 public:
@@ -27,7 +27,7 @@ public:
 private:
 	database() {};
 	database(const database &) {};
-	const database &operator=(const database &) {};
+	database &operator=(const database &) = delete;
 
 	sqlite3 *db = nullptr;
 	sqlite3_stmt *stmt = nullptr;

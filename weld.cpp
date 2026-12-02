@@ -38,7 +38,7 @@ void weld::Filling() {
 		}
 		Sort(vectorDef);
 		attempt++;
-	} while ((Intersect(vectorDef) == true) && (attempt < 100));	// Максимальное количество попыток заполнения
+	} while ((Intersect(vectorDef) == true) && (attempt < 100));	// РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РїРѕРїС‹С‚РѕРє Р·Р°РїРѕР»РЅРµРЅРёСЏ
 }
 
 void weld::Sort(wxVector<defect> &vector) {
@@ -67,15 +67,15 @@ bool weld::Intersect(const wxVector<defect> &vector) {
 }
 
 wxString weld::GetHeight() {
-	if (weldID == 0 && objectThickness <= 10) {		//Продольный S<=10мм
+	if (weldID == 0 && objectThickness <= 10) {		//РџСЂРѕРґРѕР»СЊРЅС‹Р№ S<=10РјРј
 		minWeldHeight = 1.f;
 		maxWeldHeight = 2.5f;
 	}
-	else if (weldID == 0 && objectThickness > 10) {	//Продольный S>10мм
+	else if (weldID == 0 && objectThickness > 10) {	//РџСЂРѕРґРѕР»СЊРЅС‹Р№ S>10РјРј
 		minWeldHeight = 1.f;
 		maxWeldHeight = 3.f;
 	}
-	else {												//Кольцевой
+	else {												//РљРѕР»СЊС†РµРІРѕР№
 		minWeldHeight = 0.5f;
 		maxWeldHeight = 3.f;
 	}
@@ -83,7 +83,7 @@ wxString weld::GetHeight() {
 		minWeldHeight = -1.0f;
 		maxWeldHeight = 2.0f;
 	}
-	std::uniform_real_distribution<> uidMinHeight(minWeldHeight, maxWeldHeight - 1.f);	//1.f минимальная разница минимальной и максимальной ширины
+	std::uniform_real_distribution<> uidMinHeight(minWeldHeight, maxWeldHeight - 1.f);	//1.f РјРёРЅРёРјР°Р»СЊРЅР°СЏ СЂР°Р·РЅРёС†Р° РјРёРЅРёРјР°Р»СЊРЅРѕР№ Рё РјР°РєСЃРёРјР°Р»СЊРЅРѕР№ С€РёСЂРёРЅС‹
 	wxFloat32 min = uidMinHeight(gen);
 	std::uniform_real_distribution<> uidMaxHeight(min, maxWeldHeight);
 	wxFloat32 max = uidMaxHeight(gen);
@@ -143,12 +143,12 @@ wxString weld::GetParamStr() {
 	switch (methodID) {
 	case 0:
 		if (weldID == 2)
-			return  "Высота шва: " + Clipping(minWeldHeight) + "..." + Clipping(maxWeldHeight) + "\n"
-			"Fc: не допускается";
+			return  L"Р’С‹СЃРѕС‚Р° С€РІР°: " + Clipping(minWeldHeight) + "..." + Clipping(maxWeldHeight) + "\n"
+			L"Fc: РЅРµ РґРѕРїСѓСЃРєР°РµС‚СЃСЏ";
 		else
-			return  "Высота шва: " + Clipping(minWeldHeight) + "..." + Clipping(maxWeldHeight) + "\n"
-			"Ширина шва: " + std::to_string(minWeldWidth) + "..." + std::to_string(maxWeldWidth) + "\n"
-			"Максимальное смещение: " + Clipping(weldDisplacement) + "\n"
+			return  L"Р’С‹СЃРѕС‚Р° С€РІР°: " + Clipping(minWeldHeight) + "..." + Clipping(maxWeldHeight) + "\n"
+			L"РЁРёСЂРёРЅР° С€РІР°: " + std::to_string(minWeldWidth) + "..." + std::to_string(maxWeldWidth) + "\n"
+			L"РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ СЃРјРµС‰РµРЅРёРµ: " + Clipping(weldDisplacement) + "\n"
 			"Fc: Lmax = " + std::to_string(def->FcL) + ", Hmax = " + Clipping(def->FcD);
 		break;
 	case 1:return wxEmptyString;
@@ -167,7 +167,7 @@ wxString weld::GetParamStr() {
 		break;
 	case 3:return wxEmptyString;
 		break;
-	default: wxLogError("Неожиданное значение defectID");
+	default: wxLogError(L"РќРµРѕР¶РёРґР°РЅРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ defectID");
 		return wxEmptyString;
 		break;
 	}

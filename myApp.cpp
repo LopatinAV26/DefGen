@@ -5,5 +5,5 @@ bool myApp::OnInit() {
 		return false;
 	myFrame* frame = new myFrame();
 	frame->Show();
-	return true;						//при возврате true запускается цикл обработки сообщений
+	return true;						//РїСЂРё РІРѕР·РІСЂР°С‚Рµ true Р·Р°РїСѓСЃРєР°РµС‚СЃСЏ С†РёРєР» РѕР±СЂР°Р±РѕС‚РєРё СЃРѕРѕР±С‰РµРЅРёР№
 }

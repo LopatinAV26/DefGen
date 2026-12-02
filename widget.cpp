@@ -1,3 +1,4 @@
+#include <wx/math.h>
 #include "widget.h"
 
 widget::widget(wxFrame* parent)
@@ -13,39 +14,39 @@ widget::widget(wxFrame* parent)
 	db.SQLiteClose();
 
 	object = new wxRadioBox(this, ID_ObjectBox,
-		"Îáúåêò êîíòðîëÿ", wxPoint(10, 10), wxSize(wxDefaultSize), chObject, 1);
-	object->SetSelection(myWeld->objectID);	//Íà÷àëüíîå çíà÷åíèå îáúåêòà
+		L"ÐžÐ±ÑŠÐµÐºÑ‚ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»Ñ", wxPoint(10, 10), wxSize(wxDefaultSize), chObject, 1);
+	object->SetSelection(myWeld->objectID);	//ÐÐ°Ñ‡Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°
 
-	chWeldType.Add("Ïðîäîëüíûé ñòûêîâîé");
-	chWeldType.Add("Êîëüöåâîé ñòûêîâîé");
-	chWeldType.Add("Êîëüöåâîé óãëîâîé");
+	chWeldType.Add(L"ÐŸÑ€Ð¾Ð´Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÑÑ‚Ñ‹ÐºÐ¾Ð²Ð¾Ð¹");
+	chWeldType.Add(L"ÐšÐ¾Ð»ÑŒÑ†ÐµÐ²Ð¾Ð¹ ÑÑ‚Ñ‹ÐºÐ¾Ð²Ð¾Ð¹");
+	chWeldType.Add(L"ÐšÐ¾Ð»ÑŒÑ†ÐµÐ²Ð¾Ð¹ ÑƒÐ³Ð»Ð¾Ð²Ð¾Ð¹");
 	weldType = new wxRadioBox(this, ID_WeldTypeBox,
-		"Òèï ñâàðíîãî øâà", wxPoint(10, 110), wxSize(wxDefaultSize), chWeldType, 1);
-	weldType->SetSelection(myWeld->weldID);	//Íà÷àëüíîå çíà÷åíèå òèïà øâà
-	weldType->Enable(0, false);	//Ïðîäîëüíûé è óãëîâîé..
-	weldType->Enable(2, false);	//íå àêòèâíû
+		L"Ð¢Ð¸Ð¿ ÑÐ²Ð°Ñ€Ð½Ð¾Ð³Ð¾ ÑˆÐ²Ð°", wxPoint(10, 110), wxSize(wxDefaultSize), chWeldType, 1);
+	weldType->SetSelection(myWeld->weldID);	//ÐÐ°Ñ‡Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ñ‚Ð¸Ð¿Ð° ÑˆÐ²Ð°
+	weldType->Enable(0, false);	//ÐŸÑ€Ð¾Ð´Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ Ð¸ ÑƒÐ³Ð»Ð¾Ð²Ð¾Ð¹..
+	weldType->Enable(2, false);	//Ð½Ðµ Ð°ÐºÑ‚Ð¸Ð²Ð½Ñ‹
 
-	chMethod.Add("ÂÈÊ");
-	chMethod.Add("ÏÂÊ");
-	chMethod.Add("ÓÊ");
-	chMethod.Add("ÐÊ");
+	chMethod.Add(L"Ð’Ð˜Ðš");
+	chMethod.Add(L"ÐŸÐ’Ðš");
+	chMethod.Add(L"Ð£Ðš");
+	chMethod.Add(L"Ð Ðš");
 	method = new wxRadioBox(this, ID_MethodBox,
-		"Ìåòîä êîíòðîëÿ", wxPoint(10, 210), wxSize(wxDefaultSize), chMethod, 1);
-	method->SetSelection(myWeld->methodID);	//Íà÷àëüíîå çíà÷åíèå ìåòîäà
+		L"ÐœÐµÑ‚Ð¾Ð´ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»Ñ", wxPoint(10, 210), wxSize(wxDefaultSize), chMethod, 1);
+	method->SetSelection(myWeld->methodID);	//ÐÐ°Ñ‡Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð¼ÐµÑ‚Ð¾Ð´Ð°
 
 	thickText = new wxStaticText(this, wxID_ANY,
-		"Òîëùèíà ñòåíêè", wxPoint(10, 330));
+		L"Ð¢Ð¾Ð»Ñ‰Ð¸Ð½Ð° ÑÑ‚ÐµÐ½ÐºÐ¸", wxPoint(10, 330));
 	thickSpin = new wxSpinCtrl(this, ID_ThicknessSpin, "S",
 		wxPoint(12, 350), wxSize(60, 24), 16384L, 8, 17);
 	thickSpin->SetValue(myWeld->objectThickness);
 
 	diameter = new wxStaticText(this, wxID_ANY,
-		"Äèàìåòð", wxPoint(10, 380));
+		L"Ð”Ð¸Ð°Ð¼ÐµÑ‚Ñ€", wxPoint(10, 380));
 	diamSpin = new wxSpinCtrl(this, ID_DiameterSpin, wxEmptyString,
 		wxPoint(12, 400), wxSize(60, 24), 16384L, 100, 1300, 1067);
 
 	length = new wxStaticText(this, wxID_ANY,
-		"Äëèíà øâà", wxPoint(10, 430));
+		L"Ð”Ð»Ð¸Ð½Ð° ÑˆÐ²Ð°", wxPoint(10, 430));
 	lengthSpin = new wxSpinCtrl(this, ID_LengthSpin, wxEmptyString,
 		wxPoint(12, 450), wxSize(60, 24), 16384L, 200, 10000);
 	lengthSpin->SetValue(myWeld->weldLength);
@@ -56,29 +57,29 @@ widget::widget(wxFrame* parent)
 	length6->SetForegroundColour(wxColor("Blue"));
 
 	buttonGenerate = new wxButton(this, ID_GenButtonEvt,
-		"Ãåíåðèðîâàòü", wxPoint(190, 10));
+		L"Ð“ÐµÐ½ÐµÑ€Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ", wxPoint(190, 10));
 	buttonGenerate->SetForegroundColour(wxColor("Red"));
 
 	defectWindow = new wxTextCtrl(this, ID_DefectWindow,
 		wxEmptyString, wxPoint(190, 40), wxSize(140, 200), wxTE_MULTILINE);
 
 	sumLength = new wxStaticText(this, wxID_ANY,
-		"Ñóììà âñåõ\näåôåêòîâ", wxPoint(190, 250));
+		L"Ð¡ÑƒÐ¼Ð¼Ð° Ð²ÑÐµÑ…\nÐ´ÐµÑ„ÐµÐºÑ‚Ð¾Ð²", wxPoint(190, 250));
 	sumWindow = new wxTextCtrl(this, ID_SumWindow,
 		wxEmptyString, wxPoint(265, 255), wxSize(55, 24));
 
 	height = new wxStaticText(this, wxID_ANY,
-		"Âûñîòà\nøâà", wxPoint(190, 285));
+		L"Ð’Ñ‹ÑÐ¾Ñ‚Ð°\nÑˆÐ²Ð°", wxPoint(190, 285));
 	heightWindow = new wxTextCtrl(this, ID_HeightWindow,
 		wxEmptyString, wxPoint(265, 290), wxSize(55, 24));
 
 	width = new wxStaticText(this, wxID_ANY,
-		"Øèðèíà\nøâà", wxPoint(190, 320));
+		L"Ð¨Ð¸Ñ€Ð¸Ð½Ð°\nÑˆÐ²Ð°", wxPoint(190, 320));
 	widthWindow = new wxTextCtrl(this, ID_WidthWindow,
 		wxEmptyString, wxPoint(265, 325), wxSize(55, 24));
 
 	dispacement = new wxStaticText(this, wxID_ANY,
-		"Âåëè÷èíà\nñìåùåíèÿ", wxPoint(190, 355));
+		L"Ð’ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ð°\nÑÐ¼ÐµÑ‰ÐµÐ½Ð¸Ñ", wxPoint(190, 355));
 	displacementWindow = new wxTextCtrl(this, wxID_ANY,
 		wxEmptyString, wxPoint(265, 360), wxSize(55, 24));
 
@@ -102,7 +103,7 @@ widget::~widget() {
 }
 
 void widget::ObjectEvent(wxCommandEvent& event) {
-	wxInt32 objID = myWeld->objectID = event.GetSelection();	//Ïîëó÷èòü òèï øâà â çàâèñèìîñòè îò îáúåêòà
+	wxInt32 objID = myWeld->objectID = event.GetSelection();	//ÐŸÐ¾Ð»ÑƒÑ‡Ð¸Ñ‚ÑŒ Ñ‚Ð¸Ð¿ ÑˆÐ²Ð° Ð² Ð·Ð°Ð²Ð¸ÑÐ¸Ð¼Ð¾ÑÑ‚Ð¸ Ð¾Ñ‚ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°
 
 	database& db = database::Instance();
 	db.SQLiteOpen("data.db");
@@ -111,33 +112,33 @@ void widget::ObjectEvent(wxCommandEvent& event) {
 	weldType->Enable(2, db.SQLiteBoolSelect("tbWeldType", "RingOverlapping", objID));
 
 	switch (objID) {
-	case 0:	//Òðóáîïðîâîä
-		weldType->SetSelection(1);					//Ïåðåêëþ÷àåì íà êîëüöåâîé ñòûê
+	case 0:	//Ð¢Ñ€ÑƒÐ±Ð¾Ð¿Ñ€Ð¾Ð²Ð¾Ð´
+		weldType->SetSelection(1);					//ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼ Ð½Ð° ÐºÐ¾Ð»ÑŒÑ†ÐµÐ²Ð¾Ð¹ ÑÑ‚Ñ‹Ðº
 		myWeld->weldID = weldType->GetSelection();
-		method->SetSelection(0);					//Ïåðåêëþ÷àåì íà âèê
-		myWeld->methodID = method->GetSelection();	//Ñ÷èòûâàåì íîâîå çíà÷åíèå ìåòîäà
+		method->SetSelection(0);					//ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼ Ð½Ð° Ð²Ð¸Ðº
+		myWeld->methodID = method->GetSelection();	//Ð¡Ñ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð½Ð¾Ð²Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð¼ÐµÑ‚Ð¾Ð´Ð°
 
 		method->Enable(0, true);
 		method->Enable(1, true);
 		method->Enable(2, true);
 		method->Enable(3, true);
 		break;
-	case 1:	//Ìóôòà Ï1
-		weldType->SetSelection(0);					//Ïåðåêëþ÷àåì íà ïðîäîëüíûé ñòûê
+	case 1:	//ÐœÑƒÑ„Ñ‚Ð° ÐŸ1
+		weldType->SetSelection(0);					//ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼ Ð½Ð° Ð¿Ñ€Ð¾Ð´Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÑÑ‚Ñ‹Ðº
 		myWeld->weldID = weldType->GetSelection();
-		method->SetSelection(0);					//Ïåðåêëþ÷àåì íà âèê
-		myWeld->methodID = method->GetSelection();	//Ñ÷èòûâàåì íîâîå çíà÷åíèå ìåòîäà
+		method->SetSelection(0);					//ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼ Ð½Ð° Ð²Ð¸Ðº
+		myWeld->methodID = method->GetSelection();	//Ð¡Ñ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð½Ð¾Ð²Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð¼ÐµÑ‚Ð¾Ð´Ð°
 
 		method->Enable(0, true);
 		method->Enable(1, false);
 		method->Enable(2, true);
 		method->Enable(3, false);
 		break;
-	case 2:	//Ìóôòà Ï2
-		weldType->SetSelection(0);					//Ïåðåêëþ÷àåì íà ïðîäîëüíûé ñòûê
+	case 2:	//ÐœÑƒÑ„Ñ‚Ð° ÐŸ2
+		weldType->SetSelection(0);					//ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼ Ð½Ð° Ð¿Ñ€Ð¾Ð´Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÑÑ‚Ñ‹Ðº
 		myWeld->weldID = weldType->GetSelection();
-		method->SetSelection(0);					//Ïåðåêëþ÷àåì íà âèê
-		myWeld->methodID = method->GetSelection();	//Ñ÷èòûâàåì íîâîå çíà÷åíèå ìåòîäà
+		method->SetSelection(0);					//ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼ Ð½Ð° Ð²Ð¸Ðº
+		myWeld->methodID = method->GetSelection();	//Ð¡Ñ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð½Ð¾Ð²Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð¼ÐµÑ‚Ð¾Ð´Ð°
 
 		method->Enable(0, true);
 		method->Enable(1, false);
@@ -150,27 +151,27 @@ void widget::ObjectEvent(wxCommandEvent& event) {
 
 void widget::WeldTypeEvent(wxCommandEvent& event) {
 	wxInt32 objID = myWeld->objectID = object->GetSelection();
-	wxInt32 wID = myWeld->weldID = weldType->GetSelection();	//Ñ÷èòûâàåì íîâîå çíà÷åíèå òèïà øâà
-	method->SetSelection(0);					//Åñëè ìåíÿåì ìåòîä...
-	myWeld->methodID = method->GetSelection();	//òî ñ÷èòûâàåì íîâîå çíà÷åíèå
+	wxInt32 wID = myWeld->weldID = weldType->GetSelection();	//Ð¡Ñ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð½Ð¾Ð²Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ñ‚Ð¸Ð¿Ð° ÑˆÐ²Ð°
+	method->SetSelection(0);					//Ð•ÑÐ»Ð¸ Ð¼ÐµÐ½ÑÐµÐ¼ Ð¼ÐµÑ‚Ð¾Ð´...
+	myWeld->methodID = method->GetSelection();	//Ñ‚Ð¾ ÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð½Ð¾Ð²Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ
 
 	database& db = database::Instance();
 	db.SQLiteOpen("data.db");
 
 	switch (wID) {
-	case 0:	//Ïðîäîëüíûé øîâ
+	case 0:	//ÐŸÑ€Ð¾Ð´Ð¾Ð»ÑŒÐ½Ñ‹Ð¹ ÑˆÐ¾Ð²
 		method->Enable(0, db.SQLiteBoolSelect("tbVMC", "Longitudinal", objID));
 		method->Enable(1, db.SQLiteBoolSelect("tbCT", "Longitudinal", objID));
 		method->Enable(2, db.SQLiteBoolSelect("tbUT", "Longitudinal", objID));
 		method->Enable(3, db.SQLiteBoolSelect("tbRT", "Longitudinal", objID));
 		break;
-	case 1:	//Êîëüöåâîé ñòûêîâîé
+	case 1:	//ÐšÐ¾Ð»ÑŒÑ†ÐµÐ²Ð¾Ð¹ ÑÑ‚Ñ‹ÐºÐ¾Ð²Ð¾Ð¹
 		method->Enable(0, db.SQLiteBoolSelect("tbVMC", "RingWeld", objID));
 		method->Enable(1, db.SQLiteBoolSelect("tbCT", "RingWeld", objID));
 		method->Enable(2, db.SQLiteBoolSelect("tbUT", "RingWeld", objID));
 		method->Enable(3, db.SQLiteBoolSelect("tbRT", "RingWeld", objID));
 		break;
-	case 2:	//Êîëüöåâîé óãëîâîé
+	case 2:	//ÐšÐ¾Ð»ÑŒÑ†ÐµÐ²Ð¾Ð¹ ÑƒÐ³Ð»Ð¾Ð²Ð¾Ð¹
 		method->Enable(0, db.SQLiteBoolSelect("tbVMC", "RingOverlapping", objID));
 		method->Enable(1, db.SQLiteBoolSelect("tbCT", "RingOverlapping", objID));
 		method->Enable(2, db.SQLiteBoolSelect("tbUT", "RingOverlapping", objID));
@@ -181,7 +182,7 @@ void widget::WeldTypeEvent(wxCommandEvent& event) {
 }
 
 void widget::MethodEvent(wxCommandEvent& event) {
-	myWeld->methodID = method->GetSelection();	//Ñ÷èòûâàåì íîâîå çíà÷åíèå ìåòîäà
+	myWeld->methodID = method->GetSelection();	//Ð¡Ñ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð½Ð¾Ð²Ð¾Ðµ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ð¼ÐµÑ‚Ð¾Ð´Ð°
 }
 
 void widget::ThicknessSpinEvent(wxCommandEvent& event) {

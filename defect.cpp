@@ -15,16 +15,16 @@ wxString defect::DefectString(const wxInt32 &method_ID, const wxInt32 &weldID) {
 		return defectType + std::to_string(coord) + "-" + std::to_string(length) + "-" + strDepthFc + "\n";
 		break;
 	case 1:
-		return "Пока не доступно\n";
+		return L"РџРѕРєР° РЅРµ РґРѕСЃС‚СѓРїРЅРѕ\n";
 		break;
 	case 2:
-		return defectType + "-" + "Ад" + "-" + std::to_string(coord) + "-" + Clipping(depthUT) + "-" + std::to_string(length) + "\n";
+		return defectType + "-" + L"РђРґ" + "-" + std::to_string(coord) + "-" + Clipping(depthUT) + "-" + std::to_string(length) + "\n";
 		break;
 	case 3:
-		return "Пока не доступно\n";
+		return L"РџРѕРєР° РЅРµ РґРѕСЃС‚СѓРїРЅРѕ\n";
 		break;
 	default:
-		wxLogError("Неожиданное значение methodID");
+		wxLogError(L"РќРµРѕР¶РёРґР°РЅРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ methodID");
 		return "0\n";
 		break;
 	}
@@ -34,7 +34,7 @@ void defect::Set(const wxInt32 &method_ID, const wxInt32 &object_ID, const wxInt
 	database &db = database::Instance();
 	db.SQLiteOpen("data.db");
 
-	if (method_ID == 0) {	//Если ВИК
+	if (method_ID == 0) {	//Р•СЃР»Рё Р’РРљ
 		defectType = "Fc-";
 		wxFloat32 minDepthFc = 0.2f;
 		wxFloat32 maxDepthFc = db.SQLiteDoubleSelect("tbDefects", "FcD", "Thickness", weldS);
@@ -55,9 +55,9 @@ void defect::Set(const wxInt32 &method_ID, const wxInt32 &object_ID, const wxInt
 		std::uniform_int_distribution<> uidLength(minLengthFc, maxLengthFc);
 		length = uidLength(gen);
 	}
-	else if (method_ID == 2) {	//Если УЗК
+	else if (method_ID == 2) {	//Р•СЃР»Рё РЈР—Рљ
 		wxInt32 defectID;
-		if (object_ID != 0) {		//если не труба
+		if (object_ID != 0) {		//РµСЃР»Рё РЅРµ С‚СЂСѓР±Р°
 			std::uniform_int_distribution<> uidType(0, 1);
 			defectID = uidType(gen);
 		}
@@ -103,18 +103,18 @@ void defect::Set(const wxInt32 &method_ID, const wxInt32 &object_ID, const wxInt
 			maxDepthUT = weldS - 1.0;
 			minLengthUT = db.SQLiteIntSelect("tbLength", "Length", "Thickness", weldS) + 1;
 			/////////////////////////////////////////////////////////////////////////////////
-			/*Костыль для толщины стенки 10мм, т.к.в РД для причисления дефекта к типу LB,
-			его минимальная длина должна быть >10мм, при этом максимальная длина
-			не должна превышать толщину стенки (10мм). Поэтому для данной толщины
-			стенки устанавливаем минимальную длину LB = 10мм. Второй вариант вообще исключить
-			дефект LB для данной толщины стенки*/
+			/*РљРѕСЃС‚С‹Р»СЊ РґР»СЏ С‚РѕР»С‰РёРЅС‹ СЃС‚РµРЅРєРё 10РјРј, С‚.Рє.РІ Р Р” РґР»СЏ РїСЂРёС‡РёСЃР»РµРЅРёСЏ РґРµС„РµРєС‚Р° Рє С‚РёРїСѓ LB,
+			РµРіРѕ РјРёРЅРёРјР°Р»СЊРЅР°СЏ РґР»РёРЅР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ >10РјРј, РїСЂРё СЌС‚РѕРј РјР°РєСЃРёРјР°Р»СЊРЅР°СЏ РґР»РёРЅР°
+			РЅРµ РґРѕР»Р¶РЅР° РїСЂРµРІС‹С€Р°С‚СЊ С‚РѕР»С‰РёРЅСѓ СЃС‚РµРЅРєРё (10РјРј). РџРѕСЌС‚РѕРјСѓ РґР»СЏ РґР°РЅРЅРѕР№ С‚РѕР»С‰РёРЅС‹
+			СЃС‚РµРЅРєРё СѓСЃС‚Р°РЅР°РІР»РёРІР°РµРј РјРёРЅРёРјР°Р»СЊРЅСѓСЋ РґР»РёРЅСѓ LB = 10РјРј. Р’С‚РѕСЂРѕР№ РІР°СЂРёР°РЅС‚ РІРѕРѕР±С‰Рµ РёСЃРєР»СЋС‡РёС‚СЊ
+			РґРµС„РµРєС‚ LB РґР»СЏ РґР°РЅРЅРѕР№ С‚РѕР»С‰РёРЅС‹ СЃС‚РµРЅРєРё*/
 			(weldS == 10) ? minLengthUT = 10 : minLengthUT;
 			////////////////////////////////////////////////////////////////////////////////
 			maxLengthUT = db.SQLiteIntSelect("tbDefects", "lbL", "Thickness", weldS);
 			lbL = maxLengthUT;
 			break;
 		default:
-			wxLogError("Неожиданное значение defectID");
+			wxLogError(L"РќРµРѕР¶РёРґР°РЅРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ defectID");
 			break;
 		}
 

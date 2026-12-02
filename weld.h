@@ -11,7 +11,7 @@ public:
 	~weld();
 
 	wxInt32 GetNumDef();
-	void Filling();		//Заполнение шва дефектами с сортировкой и проверкой на наложение
+	void Filling();		//Р—Р°РїРѕР»РЅРµРЅРёРµ С€РІР° РґРµС„РµРєС‚Р°РјРё СЃ СЃРѕСЂС‚РёСЂРѕРІРєРѕР№ Рё РїСЂРѕРІРµСЂРєРѕР№ РЅР° РЅР°Р»РѕР¶РµРЅРёРµ
 	void Sort(wxVector<defect> &vector);
 	bool Intersect(const wxVector<defect> &vector);
 	wxString GetHeight();
@@ -20,9 +20,9 @@ public:
 	wxString Print();
 	wxString GetParamStr();
 
-	wxInt32 objectID = 0;	//0-Трубопровод 1-МуфтаП1 2-МуфтаП2
-	wxInt32 weldID = 1;		//0-Продольный 1-Стыковой 2-Угловой
-	wxInt32 methodID = 0;	//0-ВИК 1-ПВК 2-УК 3-РК
+	wxInt32 objectID = 0;	//0-РўСЂСѓР±РѕРїСЂРѕРІРѕРґ 1-РњСѓС„С‚Р°Рџ1 2-РњСѓС„С‚Р°Рџ2
+	wxInt32 weldID = 1;		//0-РџСЂРѕРґРѕР»СЊРЅС‹Р№ 1-РЎС‚С‹РєРѕРІРѕР№ 2-РЈРіР»РѕРІРѕР№
+	wxInt32 methodID = 0;	//0-Р’РРљ 1-РџР’Рљ 2-РЈРљ 3-Р Рљ
 
 	wxInt32 weldLength = 3352;
 	wxInt32 objectThickness = 12;
@@ -32,7 +32,7 @@ public:
 
 
 private:
-	///Обрезает double до требуемого знака после запятой
+	///РћР±СЂРµР·Р°РµС‚ double РґРѕ С‚СЂРµР±СѓРµРјРѕРіРѕ Р·РЅР°РєР° РїРѕСЃР»Рµ Р·Р°РїСЏС‚РѕР№
 	wxString Clipping(wxDouble num, wxInt32 sign = 1);
 
 	std::mt19937_64 gen;

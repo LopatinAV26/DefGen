@@ -1,14 +1,14 @@
 #pragma once
-#include <wx\wx.h>
-#include <wx\spinctrl.h>
-#include <wx\statline.h>
+#include <wx/wx.h>
+#include <wx/spinctrl.h>
+#include <wx/statline.h>
 #include <cmath>
 #include "weld.h"
 #include "database.h"
 
 class widget : public wxPanel {
 public:
-	widget(wxFrame *parent); //принимаем указатель на класс (myFrame)
+	widget(wxFrame *parent); //РїСЂРёРЅРёРјР°РµРј СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РєР»Р°СЃСЃ (myFrame)
 	~widget();
 
 private:
